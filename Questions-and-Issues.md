@@ -1,0 +1,1 @@
+For any bugs, issues and questions for mymocms, please refer to the [github repository, issues tab](https://github.com/mymocms/mymocms/issues).
