@@ -1,0 +1,2 @@
+All Notable changes to mymocms will be documented in the changelog file on the module repository.
+[https://github.com/mymocms/mymocms/blob/master/CHANGELOG.md](https://github.com/mymocms/mymocms/blob/master/CHANGELOG.md)
