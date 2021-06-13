@@ -8,6 +8,6 @@ $ip = get_client_ip();
 $config = get_config($key, $default = null);
 ```
 Params:
-string $key : Config key in database (E.x: `title`)
-mixed $default : Default value if result empty
+- string $key : Config key in database (E.x: `title`)
+- mixed $default : Default value if result empty
 
