@@ -11,4 +11,11 @@ php artisan plugin:make Blog User Auth
 
 View all commands here
 
+## Breadcrumb
+
 ## Routes
+
+## Menu
+
+## Assets
+
