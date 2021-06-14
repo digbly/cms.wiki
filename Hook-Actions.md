@@ -1,3 +1,17 @@
+## Add admin menu page
+```
+use Mymo\Core\Facades\HookAction;
+
+//
+HookAction::registerPostType('movies', [
+    'label' => trans('movie::app.movies'),
+    'model' => \Plugins\Movie\Models\Movie\Movie::class,
+    'menu_icon' => 'fa fa-film',
+    'menu_position' => 10,
+    'supports' => ['tag'],
+]);
+```
+
 ## Hook actions support
 ```
 /**
