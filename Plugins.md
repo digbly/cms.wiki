@@ -1,4 +1,5 @@
-Creating a module is simple and straightforward. Run the following command to create a plugin.
+## Create plugin
+Creating a plugin is simple and straightforward. Run the following command to create a plugin.
 ```
 php artisan plugin:make <plugin-name>
 ```
@@ -8,3 +9,6 @@ It is also possible to create multiple plugins in one command.
 php artisan plugin:make Blog User Auth
 ```
 
+View all commands here
+
+## Routes
