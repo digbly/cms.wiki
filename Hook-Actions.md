@@ -2,7 +2,7 @@
 ```
 use Mymo\Core\Facades\HookAction;
 
-//
+// Example
 HookAction::registerPostType('movies', [
     'label' => trans('movie::app.movies'),
     'model' => \Plugins\Movie\Models\Movie\Movie::class,
