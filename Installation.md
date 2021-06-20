@@ -5,15 +5,22 @@
 - MySQL Database
 
 ## Install
+### Require package with composer
 ```
-composer create-project --prefer-dist mymocms/mymocms mymo
+composer require mymocms/mymocms
 ```
-Go to http://www.yoursite.com/install to install
+### Config your database
+```
+DB_CONNECTION=mysql
+DB_HOST=
+DB_PORT=
+DB_DATABASE=
+DB_USERNAME=
+DB_PASSWORD=
+```
 
-## Apply to existing laravel project
-- Download release [new version here](https://github.com/mymocms/mymocms/releases)
-- Copy folder mymocore to your project
-- Add to `providers` in file `config/app.php` your project
+### Run command install
 ```
-Mymo\Core\Providers\MymoCoreServiceProvider::class,
+php artisan mymo:install
 ```
+Goto Admin panel: http://yoursite/admin-cp
