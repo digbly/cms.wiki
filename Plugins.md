@@ -1,5 +1,7 @@
+Plugin is a Laravel package which was created to manage your large Laravel app using modules. A plugin is like a Laravel package, it has some views, controllers or models. This package is supported and tested in Laravel 6.
 
 - [Create plugin](#create-plugin)
+- [Custom namespaces](#custom-namespaces)
 - [Hook actions](#hook-actions)
 - [Resource](#resource)
     - [Resource model](#resource-model)
@@ -25,38 +27,55 @@ php artisan plugin:make theanh/ecommerce
 - Plugin folder truck
 ```
 plugins/
-├── author/plugin-name/
-      ├── Assets/
-      ├── Config/
-      ├── Console/
-      ├── Database/
-          ├── Migrations/
-          ├── Seeders/
-      ├── Entities/
-      ├── Http/
-          ├── Controllers/
-          ├── Middleware/
-          ├── Requests/
-      ├── Providers/
-          ├── BlogServiceProvider.php
-          ├── RouteServiceProvider.php
-      ├── Resources/
-          ├── assets/
-              ├── js/
-                ├── app.js
-              ├── sass/
-                ├── app.scss
-          ├── lang/
-          ├── views/
-      ├── Routes/
-          ├── api.php
-          ├── web.php
-      ├── Repositories/
-      ├── Tests/
-      ├── composer.json
-      ├── module.json
-      ├── package.json
-      ├── webpack.mix.js
+|-- author/plugin-name/
+        |-- src/
+            |-- database/
+              |-- factories/
+              |-- migrations/
+              |-- seeders/
+            |-- Http/
+              |-- Controllers/
+              |-- Middleware/
+              |-- Requests/
+            |-- Models/
+            |-- Providers/
+              |-- MainServiceProvider.php
+              |-- RouteServiceProvider.php
+            |-- resources/
+              |-- assets/
+                  |-- js/
+                    |-- app.js
+                  |-- sass/
+                    |-- app.scss
+              |-- lang/
+              |-- views/
+            |-- Routes/
+              |-- api.php
+              |-- web.php
+      |-- tests/
+      |-- composer.json
+      |-- module.json
+      |-- package.json
+      |-- webpack.mix.js
+```
+
+## Custom namespaces
+When you create a new module it also registers new custom namespace for `Lang, View and Config`. For example, if you create a new module named blog, it will also register new namespace/hint blog for that module. Then, you can use that namespace for calling `Lang, View or Config`. Following are some examples of its usage:
+Calling Lang:
+```
+Lang::get('blog::group.name');
+
+@trans('blog::group.name');
+```
+Calling View:
+```
+view('blog::index')
+
+view('blog::partials.sidebar')
+```
+Calling Config:
+```
+Config::get('blog.name')
 ```
 
 ## Hook actions
@@ -85,12 +104,138 @@ Route::group([
 ```
 
 ## Resource
+- Resource in mymo cms is created to easily create create, update, or delete actions
+- It includes components
+    - Controller: Include actions
+        - index + datatable
+        - create
+        - edit
+        - store
+        - update
+        - bulk action
+    - Model
+    - Route
 
 ### Resource model
+- Make migration
+```
+php artisan plugin:make-migration create_examples_table author/plugin-name
+```
+- Make your model by command
+```
+php artisan plugin:make-model ModelName author/plugin-name
+```
+- Use trait `PostTypeModel` for your model
+```
+<?php
+
+namespace Plugins\Example\Models\Movie;
+
+use Illuminate\Support\Arr;
+use Illuminate\Database\Eloquent\Model;
+use Mymo\PostType\Traits\PostTypeModel;
+
+class Example extends Model
+{
+    use ResourceModel;
+
+    protected $fieldName = 'name';// Define column to show in breadcrumb
+    protected $fillable = [
+        'name',
+        // Fillable
+    ]
+
+    // Define column for seach by keyword
+    protected $searchAttributes = [
+        'name',
+        'other_name'
+    ];
+    // Your code
+}
+```
 
 ### Resource controller
+- Make controller
+```
+php artisan plugin:make-controller NameController author/plugin-name
+```
+- Use trait `ResourceController` for your model
+```
+<?php
 
+namespace Plugins\Example\Http\Controllers\Backend;
+
+use Mymo\Backend\Http\Controllers\BackendController;
+use Plugins\Example\Models\Model;
+
+class SliderController extends BackendController
+{
+    use ResourceController;
+
+    protected $viewPrefix = 'example::slider'; // View prefix for resource
+
+    // Make validator for store and update
+    protected function validator(array $attributes)
+    {
+        $validator = Validator::make($attributes, [
+            'name' => 'required|string|max:250',
+        ]);
+
+        return $validator;
+    }
+
+    // Make data json for index datatable
+    public function getDataTable(Request $request) {
+        $search = $request->get('search');
+        $status = $request->get('status');
+
+        $sort = $request->get('sort', 'id');
+        $order = $request->get('order', 'desc');
+        $offset = $request->get('offset', 0);
+        $limit = $request->get('limit', 20);
+
+        $query = Model::query();
+
+        if ($search) {
+            $query->where('name', 'like', '%'. $search .'%');
+        }
+
+        if ($status) {
+            $query->where('status', '=', $status);
+        }
+
+        $count = $query->count();
+        $query->orderBy($sort, $order);
+        $query->offset($offset);
+        $query->limit($limit);
+        $rows = $query->get();
+
+        foreach ($rows as $row) {
+            $row->edit_url = route('admin.example.edit', [$row->id]);
+        }
+
+        return response()->json([
+            'total' => $count,
+            'rows' => $rows
+        ]);
+    }
+
+    protected function getModel()
+    {
+        return Model::class;
+    }
+
+    protected function getTitle()
+    {
+        return trans('example::app.sliders');
+    }
+}
+```
 ### Resource route
+- Add route for resource
+```
+Route::mymoResource('sliders', 'SliderController');
+```
 
 ## Post type
 ### Register post type
@@ -198,7 +343,7 @@ HookAction::addAdminMenu(
 ```
 - Else use component
 ```
-@component('mymo_core::components.form_resource', [
+@component('mymo_core::components.form', [
     'method' => 'method: post, put, get, ...',
     'action' => 'action url'
 ])
