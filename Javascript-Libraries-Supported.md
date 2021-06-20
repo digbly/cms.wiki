@@ -1,7 +1,0 @@
-- Jquery
-- Bootstrap
-- select2
-- bootstrap-datepicker
-- font-awesome
-- sweetalert2
-- toastr
