@@ -1,16 +1,12 @@
 ## Create plugin
 Creating a plugin is simple and straightforward. Run the following command to create a plugin.
 ```
-php artisan plugin:make <plugin-name>
+php artisan plugin:make author/name
 ```
-Replace `<plugin-name>` by your desired name.
-It is also possible to create multiple plugins in one command.
+E.x:
 ```
-php artisan plugin:make Blog User Auth
+php artisan plugin:make theanh/ecommerce
 ```
-
-View all commands here
-
 ## Breadcrumb
 
 ## Routes
@@ -30,4 +26,14 @@ HookAction::addAdminMenu(
 ```
 
 ## Assets
+
+## Commands
+### Make model
+```
+php artisan plugin:make-model ModelName author/name
+```
+### Make controller
+```
+php artisan plugin:make-controller ModelName author/name
+```
 
