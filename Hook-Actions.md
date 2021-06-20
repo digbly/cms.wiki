@@ -6,7 +6,7 @@
 - [Read more about actions](http://www.wpbeginner.com/glossary/action/)
 
 ## Actions
-### Helper function
+### Helper functions
 ```
 /**
  * Do action hook
@@ -105,7 +105,7 @@ add_action('my.hook', function($what) {
 });
 ```
 
-- Using in Blade
+### Using in Blade
 Adding the same action as the one in the action example above:
 ```
 @do_action('my.hook', $user)
