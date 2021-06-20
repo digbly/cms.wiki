@@ -3,15 +3,7 @@ MyMo is a Laravel CMS. It’s easy to use & install. It has been created to prov
 
 Here is the developer document:
 ## Installation and Setup
-- Questions and Issues
-- Changelog
-
 ## Basic usage
-- Configuration
-- Helpers
-
-## Plugin
-- Creating a plugin
-- Custom namespaces
-- Artisan commands
-- Facade methods
+## Plugins
+## Themes
+## JS Libs
