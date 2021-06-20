@@ -28,35 +28,35 @@ php artisan plugin:make theanh/ecommerce
 ```
 plugins/
 |-- author/plugin-name/
-        |-- src/
-            |-- database/
-              |-- factories/
-              |-- migrations/
-              |-- seeders/
-            |-- Http/
-              |-- Controllers/
-              |-- Middleware/
-              |-- Requests/
-            |-- Models/
-            |-- Providers/
-              |-- MainServiceProvider.php
-              |-- RouteServiceProvider.php
-            |-- resources/
-              |-- assets/
-                  |-- js/
-                    |-- app.js
-                  |-- sass/
-                    |-- app.scss
-              |-- lang/
-              |-- views/
-            |-- Routes/
-              |-- api.php
-              |-- web.php
-      |-- tests/
-      |-- composer.json
-      |-- module.json
-      |-- package.json
-      |-- webpack.mix.js
+    |-- src/
+        |-- database/
+          |-- factories/
+          |-- migrations/
+          |-- seeders/
+        |-- Http/
+          |-- Controllers/
+          |-- Middleware/
+          |-- Requests/
+        |-- Models/
+        |-- Providers/
+          |-- MainServiceProvider.php
+          |-- RouteServiceProvider.php
+        |-- resources/
+          |-- assets/
+              |-- js/
+                |-- app.js
+              |-- sass/
+                |-- app.scss
+          |-- lang/
+          |-- views/
+        |-- Routes/
+          |-- api.php
+          |-- web.php
+    |-- tests/
+    |-- composer.json
+    |-- module.json
+    |-- package.json
+    |-- webpack.mix.js
 ```
 
 ## Custom namespaces
