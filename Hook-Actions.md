@@ -1,17 +1,12 @@
-## Add admin menu page
+## About
+- Actions and filters in Laravel. WordPress-style.
+- Actions are pieces of code you want to execute at certain points in your code. Actions never return anything but merely serve as the option to hook in to your existing code without having to mess things up.
+- Filters are made to modify entities. They always return some kind of value. By default they return their first parameter and you should too.
+- [Read more about filters](http://www.wpbeginner.com/glossary/filter/)
+- [Read more about actions](http://www.wpbeginner.com/glossary/action/)
 
-```
-HookAction::addAdminMenu(
-    trans('movie::app.sliders'),
-    'sliders',
-    [
-        'icon' => 'fa fa-paint-brush',
-        'position' => 10,
-        'parent' => 'appearance',
-    ]);
-```
-
-## Hook actions support
+## Actions
+### Helper function
 ```
 /**
  * Do action hook
@@ -19,10 +14,10 @@ HookAction::addAdminMenu(
  * @param mixed ...$args Additional parameters to pass to the callback functions.
  * @return void
  * */
-function do_action($tag, ...$args) {
-    Hook::action($tag, $args);
-}
+function do_action($tag, ...$args)
+```
 
+```
 /**
  * Add action to hook
  * @param string $tag The name of the filter to hook the $function_to_add callback to.
@@ -35,10 +30,31 @@ function do_action($tag, ...$args) {
  * @param int $arguments Optional. The number of arguments the function accepts. Default 1.
  * @return void
  */
-function add_action($tag, $callback, $priority = 20, $arguments = 1) {
-    Hook::addAction($tag, $callback, $priority, $arguments);
-}
+function add_action($tag, $callback, $priority = 20, $arguments = 1)
+```
 
+### Example
+- Anywhere in your code you can create a new action like so:
+```
+do_action('my.hook', $user);
+```
+
+- The first parameter is the name of the hook; you will use this at a later point when you'll be listening to your hook. All subsequent parameters are sent to the action as parameters. These can be anything you'd like. For example you might want to tell the listeners that this is attached to a certain model. Then you would pass this as one of the arguments.
+
+- To listen to your hooks, you attach listeners. These are best added to file in actions folder in your plugin
+
+For example if you wanted to hook in to the above hook, you could do:
+```
+add_action('my.hook', function($user) {
+    if ($user->is_awesome) {
+         $this->doSomethingAwesome($user);
+    }
+}, 20, 1);
+```
+
+## Filters
+### Helper functions
+```
 /**
  * Apply filters to value
  * @param string $tag The name of the filter hook.
@@ -46,10 +62,10 @@ function add_action($tag, $callback, $priority = 20, $arguments = 1) {
  * @param mixed  ...$args Additional parameters to pass to the callback functions.
  * @return mixed The filtered value after all hooked functions are applied to it.
  */
-function apply_filters($tag, $value, ...$args) {
-    return Hook::filter($tag, $value, $args);
-}
+function apply_filters($tag, $value, ...$args)
+```
 
+```
 /**
  * @param string $tag The name of the filter to hook the $function_to_add callback to.
  * @param callable $callback The callback to be run when the filter is applied.
@@ -61,7 +77,39 @@ function apply_filters($tag, $value, ...$args) {
  * @param int $arguments   Optional. The number of arguments the function accepts. Default 1.
  * @return bool
  */
-function add_filters($tag, $callback, $priority = 20, $arguments = 1) {
-    return Hook::addFilter($tag, $callback, $priority, $arguments);
-}
+function add_filters($tag, $callback, $priority = 20, $arguments = 1)
 ```
+
+### Example
+- Filters work in much the same way as actions and have the exact same build-up as actions. The most significant difference is that filters always return their value.
+
+```
+$value = apply_filters('my.hook', 'awesome');
+```
+
+- If no listeners are attached to this hook, the filter would simply return `'awesome'`.
+- This is how you add a listener to this filter (still in the `actions` folder files)
+```
+add_filters('my.hook', function($what) {
+    $what = 'not '. $what;
+    return $what;
+}, 20, 1);
+```
+
+- The filter would now return `'not awesome'`. Neat!
+- You could use this in conjunction with the previous hook:
+```
+add_action('my.hook', function($what) {
+    $what = add_filters('my.hook', 'awesome');
+    echo 'You are '. $what;
+});
+```
+
+- Using in Blade
+Adding the same action as the one in the action example above:
+```
+@do_action('my.hook', $user)
+```
+Adding the same filter as the one in the filter example above:
+
+You are `@apply_filters('my.hook', 'awesome')`
