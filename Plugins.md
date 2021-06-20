@@ -73,10 +73,7 @@ view('blog::index')
 
 view('blog::partials.sidebar')
 ```
-Calling Config:
-```
-Config::get('blog.name')
-```
+
 
 ## Hook actions
 ### About
@@ -123,7 +120,7 @@ php artisan plugin:make-migration create_examples_table author/plugin-name
 ```
 - Make your model by command
 ```
-php artisan plugin:make-model ModelName author/plugin-name
+php artisan plugin:make-model Slider author/plugin-name
 ```
 - Use trait `PostTypeModel` for your model
 ```
@@ -133,9 +130,9 @@ namespace Plugins\Example\Models\Movie;
 
 use Illuminate\Support\Arr;
 use Illuminate\Database\Eloquent\Model;
-use Mymo\PostType\Traits\PostTypeModel;
+use Mymo\Core\Traits\ResourceModel;
 
-class Example extends Model
+class Slider extends Model
 {
     use ResourceModel;
 
@@ -148,7 +145,6 @@ class Example extends Model
     // Define column for seach by keyword
     protected $searchAttributes = [
         'name',
-        'other_name'
     ];
     // Your code
 }
@@ -157,16 +153,16 @@ class Example extends Model
 ### Resource controller
 - Make controller
 ```
-php artisan plugin:make-controller NameController author/plugin-name
+php artisan plugin:make-controller SliderController author/plugin-name
 ```
 - Use trait `ResourceController` for your model
 ```
 <?php
 
-namespace Plugins\Example\Http\Controllers\Backend;
+namespace Plugins\Example\Http\Controllers;
 
 use Mymo\Backend\Http\Controllers\BackendController;
-use Plugins\Example\Models\Model;
+use Plugins\Example\Models\Slider;
 
 class SliderController extends BackendController
 {
@@ -194,7 +190,7 @@ class SliderController extends BackendController
         $offset = $request->get('offset', 0);
         $limit = $request->get('limit', 20);
 
-        $query = Model::query();
+        $query = Slider::query();
 
         if ($search) {
             $query->where('name', 'like', '%'. $search .'%');
@@ -222,7 +218,7 @@ class SliderController extends BackendController
 
     protected function getModel()
     {
-        return Model::class;
+        return Slider::class;
     }
 
     protected function getTitle()
