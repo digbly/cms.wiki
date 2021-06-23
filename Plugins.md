@@ -87,10 +87,10 @@ view('blog::partials.sidebar')
 [Read document and example](Hook-Actions)
 
 ## Routes
-Add admin routes you can use middleware `admin` and config `config('mymo_core.admin_prefix', 'admin-cp')`
+Add admin routes you can use middleware `admin` and config `config('mymo.admin_prefix', 'admin-cp')`
 E.x:
 ```
-$adminPrefix = config('mymo_core.admin_prefix', 'admin-cp');
+$adminPrefix = config('mymo.admin_prefix', 'admin-cp');
 
 Route::group([
     'prefix' => $adminPrefix,
