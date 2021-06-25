@@ -51,7 +51,7 @@ view('theme::partials.sidebar')
 ```
 
 ## Usage
-- In frontend controller, you just need extends `Mymo\Theme\Http\Controllers\FrontendController` to your controller
+- In frontend controller, you just need extends `Mymo\Frontend\Controllers\FrontendController` to your controller
 
 ```
 <?php
